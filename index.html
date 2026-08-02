@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sai Anna ❤️</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#050816,#000000,#1a0633);
+overflow:hidden;
+font-family:Arial,sans-serif;
+color:white;
+}
+
+.container{
+text-align:center;
+z-index:10;
+}
+
+h1{
+font-size:50px;
+color:#FFD700;
+text-shadow:0 0 20px gold;
+animation:glow 2s infinite alternate;
+margin-bottom:10px;
+}
+
+h3{
+margin-top:20px;
+font-size:22px;
+color:white;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+#lockScreen input{
+padding:10px;
+font-size:18px;
+margin-top:15px;
+}
+
+#lockScreen button{
+padding:10px 20px;
+font-size:18px;
+margin-top:15px;
+cursor:pointer;
+}
+
+#mainContent{
+display:none;
+text-align:center;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px gold;
+}
+to{
+text-shadow:0 0 40px gold;
+}
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+.gallery{
+    width:90%;
+    max-width:380px;
+    margin:20px auto;
+}
+
+.gallery img{
+    width:100%;
+    height:auto;
+    max-height:480px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    box-shadow:0 0 15px rgba(255,255,255,0.3);
+    animation:zoom 4s infinite alternate, glow 2s infinite alternate;
+}
+@keyframes zoom{
+
+    from{
+        transform: scale(1);
+    }
+    to{
+        transform: scale(1.05);
+    }
+}
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px white;
+    }
+    50% {
+        box-shadow: 0 0 30px gold;
+    }
+    100% {
+        box-shadow: 0 0 10px white;
+    }
+}
+#giftBox{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    font-size:70px;
+    cursor:pointer;
+    animation:bounce 1s infinite;
+    z-index:999;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+</style>
+
+</head>
+
+<body>
+    <audio id="bgMusic" loop autoplay>
+    <source src="images/happy.mp3" type="audio/mpeg">
+</audio>
+
+<div id="lockScreen">
+
+<h1>🔒</h1>
+
+<h2>Unlock Your Surprise ❤️</h2>
+
+<p>Hint: Your Date of Birth  🎂</p>
+
+<input type="password" id="password" placeholder="DD-MM-YYYY">
+
+<br><br>
+
+<button onclick="checkPassword()">Unlock 🎁</button>
+
+<p id="error"></p>
+
+</div>
+
+<div id="mainContent">
+
+<div class="container">
+
+<h1>🎂 Happy Birthday<br>Sai Anna ❤️</h1>
+
+<h3>From Your Sister, Lavanya 🤍</h3>
+<div class="gallery">
+    <img id="slide" src="images/photo1.jpg.jpeg" alt="Birthday Photo">
+</div>
+
+</div>
+
+</div>
+</div>
+<!-- Gift Box -->
+<div id="giftBox" onclick="openGift()">
+    🎁
+</div>
+
+        
+
+
+
+<script>
+
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(star);
+
+}
+
+function checkPassword(){
+
+let pass=document.getElementById("password").value;
+
+if(pass==="03-08-2001"){
+
+document.getElementById("lockScreen").style.display="none";
+
+document.getElementById("mainContent").style.display="block";
+const music = document.getElementById("bgMusic");
+music.play().catch(err => console.log(err));
+confetti({
+  particleCount: 200,
+  spread: 120,
+  origin: { y: 0.6 }
+});
+
+}
+
+else{
+
+document.getElementById("error").innerHTML="❌ Wrong Password!";
+
+document.getElementById("error").style.color="red";
+
+}
+
+}
+
+
+const photos = [
+"images/photo1.jpg.jpeg",
+"images/photo2.jpg.jpeg",
+"images/photo3.jpg.jpeg",
+"images/photo4.jpg.jpeg",
+"images/photo5.jpg.jpeg",
+"images/photo6.jpg.jpeg",
+"images/photo7.jpg.jpeg",
+"images/photo8.jpg.jpeg",
+"images/photo9.jpg.jpeg",
+"images/photo10.jpg.jpeg"
+];
+
+let current = 0;
+
+setInterval(function () {
+    current = (current + 1) % photos.length;
+    document.getElementById("slide").src = photos[current];
+}, 3000);
+function openGift(){
+    window.location.href = "gift.html";
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+confetti({
+  particleCount: 200,
+  spread: 120,
+  origin: { y: 0.6 }
+});
+</script>
+<script>
+setInterval(() => {
+  confetti({
+    particleCount: 80,
+    spread: 100,
+    origin: {
+      x: Math.random(),
+      y: Math.random() - 0.2
+    }
+  });
+}, 2000);
+</script>
+
+
+
+</body>
+</html>
+

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Gift ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#200020,#000);
+overflow:hidden;
+font-family:Arial,sans-serif;
+color:white;
+}
+
+.container{
+text-align:center;
+z-index:10;
+}
+
+#gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1s infinite;
+transition:.8s;
+}
+
+h1{
+display:none;
+font-size:45px;
+color:gold;
+margin-top:20px;
+text-shadow:0 0 20px gold;
+animation:glow 2s infinite alternate;
+}
+
+p{
+display:none;
+margin-top:20px;
+font-size:22px;
+width:90%;
+max-width:700px;
+line-height:1.6;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px gold; }
+to{ text-shadow:0 0 35px gold; }
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fly 5s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh) scale(1.4);
+opacity:1;
+}
+}
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:gold;
+    border-radius:50%;
+    animation:spark 3s linear infinite;
+}
+
+@keyframes spark{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+<h1 id="title">🎉 Happy Birthday Sai Anna ❤️</h1>
+
+<p id="msg">
+May your life always be filled with happiness,
+good health, success and endless smiles. 💖<br><br>
+
+You are not only an amazing brother but also
+a wonderful person. 🌹<br><br>
+
+Enjoy your special day. 🎂✨
+</p>
+
+</div>
+
+<script>
+function openGift(){
+
+document.getElementById("gift").innerHTML="💝";
+document.getElementById("title").style.display="block";
+document.getElementById("msg").style.display="block";
+
+for(let i=0;i<70;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+}
+for(let i=0;i<80;i++){
+
+    let s=document.createElement("div");
+
+    s.className="sparkle";
+
+    s.style.left=Math.random()*100+"vw";
+
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+
+    document.body.appendChild(s);
+
+}
+
+setTimeout(() => {
+    window.location.href = "message.html";
+}, 3000);
+
+}
+</script>
+
+</body>
+</html>
